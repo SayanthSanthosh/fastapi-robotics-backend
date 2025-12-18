@@ -1,8 +1,9 @@
+import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
-import os
 
-DB_PATH = os.getenv("DB_PATH", "/var/data/users.db")
+# Use Render disk if available, else local file
+DB_PATH = os.getenv("DB_PATH", "users.db")
 
 DATABASE_URL = f"sqlite:///{DB_PATH}"
 
